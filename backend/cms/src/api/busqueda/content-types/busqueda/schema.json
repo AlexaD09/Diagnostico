@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "busquedas",
+  "info": {
+    "singularName": "busqueda",
+    "pluralName": "busquedas",
+    "displayName": "busqueda"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "busquedas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::busqueda.busqueda",
+      "mappedBy": "busqueda"
+    },
+    "busqueda": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::busqueda.busqueda",
+      "inversedBy": "busquedas"
+    }
+  }
+}
