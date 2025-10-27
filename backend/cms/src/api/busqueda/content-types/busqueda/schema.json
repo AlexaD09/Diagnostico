@@ -11,19 +11,13 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "nombre": {
+    "termino": {
       "type": "string"
     },
-    "busquedas": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::busqueda.busqueda",
-      "mappedBy": "busqueda"
-    },
-    "busqueda": {
+    "users_permissions_user": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::busqueda.busqueda",
+      "target": "plugin::users-permissions.user",
       "inversedBy": "busquedas"
     }
   }

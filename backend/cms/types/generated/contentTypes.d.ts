@@ -478,8 +478,6 @@ export interface ApiBusquedaBusqueda extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    busqueda: Schema.Attribute.Relation<'manyToOne', 'api::busqueda.busqueda'>;
-    busquedas: Schema.Attribute.Relation<'oneToMany', 'api::busqueda.busqueda'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -489,11 +487,15 @@ export interface ApiBusquedaBusqueda extends Struct.CollectionTypeSchema {
       'api::busqueda.busqueda'
     > &
       Schema.Attribute.Private;
-    nombre: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    termino: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    users_permissions_user: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
   };
 }
 
@@ -952,10 +954,10 @@ export interface PluginUsersPermissionsUser
   };
   options: {
     draftAndPublish: false;
-    timestamps: true;
   };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    busquedas: Schema.Attribute.Relation<'oneToMany', 'api::busqueda.busqueda'>;
     confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
     confirmed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
